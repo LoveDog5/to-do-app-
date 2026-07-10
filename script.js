@@ -1,6 +1,6 @@
 //write JavaScript code here
 const taskForm = document.getElementById("taskForm");
-taskForm.addEventListener("submit", function (e) { 
+taskForm.addEventListener("submit", function (e) {
     e.preventDefault();
     const task = document.getElementById("taskInput").value;
     const priority = document.getElementById("priorityInput").value;
@@ -12,37 +12,39 @@ taskForm.addEventListener("submit", function (e) {
     <strong>${task}</strong>
     <div>ETA:${eta}</div>
     `;
+    enableDrag(pill)
     document.querySelector(`.column[data-priority="${priority}"].task-list`)
-    .appendChild(taskPill);
+        .appendChild(taskPill);
+    updateCounts()
     taskForm.reset();
-    
+
 });
-function calculateETA(deadline) { 
+function calculateETA(deadline) {
     const now = new Date();
     const end = new Date(deadline);
-    const difference = Math.ceil((end - now)/(1000 * 60 * 60 * 24));
-    return difference>=0?`${difference}days`:"Overdue";
+    const difference = Math.ceil((end - now) / (1000 * 60 * 60 * 24));
+    return difference >= 0 ? `${difference}days` : "Overdue";
 }
 
-function enableDrag(task) { 
-    task.addEventListener("dragstart", ()=>{
-task.classLists.add("dragging")
+function enableDrag(task) {
+    task.addEventListener("dragstart", () => {
+        task.classList.add("dragging")
     });
-task.addEventListener("dragend", ()=>{
-task.classLists.remove("dragging")
-});
+    task.addEventListener("dragend", () => {
+        task.classList.remove("dragging")
+    });
 }
-document.querySelectorAll(".task-list").forEach(list=>{
-list.addEventListener("dragover", e=>{
-e.preventDefault();
-const dragging=document.querySelector(".dragging");
-if (dragging) list.appendChild(dragging);
+document.querySelectorAll(".task-list").forEach(list => {
+    list.addEventListener("dragover", e => {
+        e.preventDefault();
+        const dragging = document.querySelector(".dragging");
+        if (dragging) list.appendChild(dragging);
+    });
 });
-});
-function updateCounts() { 
-    document.querySelectorAll(".column").forEach(column=>{
-const count=column.querySelectorAll(".task-pill").length;
-column.querySelctor(".count").innerText=count;
+function updateCounts() {
+    document.querySelectorAll(".column").forEach(column => {
+        const count = column.querySelectorAll(".task-pill").length;
+        column.querySelector(".count").innerText = count;
     });
 
 }
