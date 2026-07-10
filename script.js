@@ -24,4 +24,27 @@ function calculateETA(deadline) {
     return difference>=0?`${difference}days`:"Overdue";
 }
 
+function enableDrag(task) { 
+    task.addEventListener("dragstart", ()=>{
+task.classLists.add("dragging")
+    });
+task.addEventListener("dragend", ()=>{
+task.classLists.remove("dragging")
+});
+}
+document.querySelectorAll(".task-list").forEach(list=>{
+list.addEventListener("dragover", e=>{
+e.preventDefault();
+const dragging=document.querySelector(".dragging");
+if (dragging) list.appendChild(dragging);
+});
+});
+function updateCounts() { 
+    document.querySelectorAll(".column").forEach(column=>{
+const count=column.querySelectorAll(".task-pill").length;
+column.querySelctor(".count").innerText=count;
+    });
+
+}
+
 
